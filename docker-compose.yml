@@ -163,7 +163,7 @@ services:
     depends_on:
       - mysql
     environment:
-      icingaweb.enabledModules: director, icingadb, incubator, pdfexport, reporting
+      icingaweb.enabledModules: director, icingadb, incubator, pdfexport, reporting, fileshipper
       <<: [*icinga-db-web-config, *icinga-director-config, *icinga-web-config]
     logging: *default-logging
     image: ${ICINGAWEB2_IMAGE:-icinga/icingaweb2:2.12}
@@ -174,6 +174,7 @@ services:
     restart: on-failure
     volumes:
       - icingaweb:/data
+      - ./icinga2.conf.d/escuelas_unam_import.csv:/import/escuelas_unam.csv:ro
 
   mysql:
     image: ${MARIADB_IMAGE:-mariadb:lts}
